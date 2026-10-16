@@ -43,6 +43,34 @@
       mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 80%);
       -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 80%);
     }
+    .hero-glow {
+      position: absolute;
+      width: min(38vw, 30rem);
+      aspect-ratio: 1;
+      border-radius: 9999px;
+      filter: blur(72px);
+      opacity: 0.22;
+      pointer-events: none;
+      animation: heroGlow 12s ease-in-out infinite alternate;
+    }
+    .hero-glow-primary {
+      top: 4%;
+      left: -8%;
+      background: radial-gradient(circle, #93c5fd 0%, #bfdbfe 42%, transparent 72%);
+    }
+    .hero-glow-purple {
+      right: -8%;
+      bottom: -14%;
+      background: radial-gradient(circle, #93c5fd 0%, #bfdbfe 42%, transparent 72%);
+      animation-delay: -6s;
+    }
+    @keyframes heroGlow {
+      from { transform: translate3d(-2%, 1%, 0) scale(0.92); opacity: 0.16; }
+      to { transform: translate3d(3%, -2%, 0) scale(1.08); opacity: 0.28; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-glow { animation: none; }
+    }
 
     /* Scroll reveal */
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -120,16 +148,18 @@
 </nav>
 
 <!-- ===================== HERO ===================== -->
-<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-slate-100">
+<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-16 bg-slate-100">
   <!-- Grid background -->
   <div class="hero-grid-bg absolute inset-0 pointer-events-none"></div>
+  <div class="hero-glow hero-glow-primary" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-purple" aria-hidden="true"></div>
 
   <div class="relative z-10 max-w-3xl mx-auto px-6 py-6 text-center">
     <!-- Availability pill -->
-    <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-300 rounded-full px-4 py-1.5 text-sm text-neutral-600 mb-8 shadow-md animate-fade-up" style="animation-delay:0s">
+    <!-- <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-300 rounded-full px-4 py-1.5 text-sm text-neutral-600 mb-8 shadow-md animate-fade-up" style="animation-delay:0s"> -->
       <!-- <span class="w-2 h-2 bg-green-500 rounded-full inline-block"></span> -->
-      Senior Graphic Designer
-    </div>
+      <!-- Graphic Designer
+    </div> -->
 
     <h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold text-neutral-900 leading-tight tracking-tight mb-6 animate-fade-up" style="animation-delay:0.1s">
       Designing brands and marketing creative with purpose.
@@ -149,8 +179,8 @@
     </div>
 
     <!-- Stats row -->
-    <div class="mt-16 grid grid-cols-3 md:grid-cols-3 gap-px bg-neutral-200 border border-neutral-200 rounded-xl overflow-hidden animate-fade-up" style="animation-delay:0.4s">
-      <div class="bg-white px-6 py-5 text-center">
+    <!-- <div class="mt-16 grid grid-cols-3 md:grid-cols-3 gap-px bg-neutral-200 border border-neutral-200 rounded-xl overflow-hidden animate-fade-up" style="animation-delay:0.4s"> -->
+      <!-- <div class="bg-white px-6 py-5 text-center">
         <div class="text-2xl font-semibold text-neutral-900">6+</div>
         <div class="text-xs text-neutral-400 mt-1 font-medium">Years of Experience</div>
       </div>
@@ -161,12 +191,12 @@
       <div class="bg-white px-6 py-5 text-center">
         <div class="text-2xl font-semibold text-neutral-900">5+</div>
         <div class="text-xs text-neutral-400 mt-1 font-medium">Industries</div>
-      </div>
+      </div> -->
       <!-- <div class="bg-white px-6 py-5 text-center">
         <div class="text-2xl font-semibold text-neutral-900">Print & Digital</div>
         <div class="text-xs text-neutral-400 mt-1 font-medium">Across Design & Media</div>
       </div> -->
-    </div>
+    <!-- </div> -->
   </div>
 </section>
 
@@ -178,7 +208,7 @@
       <h2 class="text-3xl font-semibold text-neutral-900">Case Studies</h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 gap-6">
       <!-- Cards injected by JS -->
     </div>
   </div>
@@ -344,12 +374,11 @@
       <!-- Right: Bio -->
       <div class="lg:col-span-3 order-1 reveal">
         <p class="text-xs font-semibold uppercase tracking-widest text-primary-600 mb-8">About Me</p>
-        <h2 class="text-3xl font-semibold text-neutral-900 mb-8 leading-tight">Senior Graphic Designer with a broader digital perspective.</h2>
+        <h2 class="text-3xl font-semibold text-neutral-900 mb-8 leading-tight">Senior Graphic Designer creating purposeful, consistent visual experiences.</h2>
         <div class="space-y-5 text-neutral-500 leading-relaxed text-[15px]">
-          <p>I'm a Senior Graphic Designer with 6+ years of experience creating visual identities, marketing creative, digital content, and design systems for brands across multiple industries.</p>
-          <p>I've worked across branding, marketing collateral, social content, packaging, e-commerce, and digital design, adapting visual solutions to different audiences, platforms, and business objectives</p>
-          <p>My approach is grounded in graphic design, but my experience extends into UI/UX and frontend development. That background gives me a broader understanding of how visual systems translate across digital products and real-world implementation.</p>
-          <p>I care about more than making individual pieces look good. I think about the idea behind the work, how it communicates, how it fits within a larger system, and how it can remain useful as the project grows.</p>
+          <p>I'm a Senior Graphic Designer with 6+ years of experience developing brand identities, marketing campaigns, and creative assets for brands across multiple industries.</p>
+          <p>My work combines visual storytelling, brand consistency, and commercial objectives. From campaign concepts and digital advertising to packaging and print production, I focus on creating design solutions that communicate clearly, adapt to different platforms, and support a brand's goals.</p>
+          <p>I take a structured approach to the creative process, from understanding the brief and exploring concepts to refining designs and preparing final deliverables. I also integrate AI tools into my workflow to accelerate research, explore ideas, and streamline repetitive tasks, allowing more time for creative development and execution.</p>
         </div>
       </div>
     </div>
@@ -430,8 +459,7 @@
       <div class="lg:col-span-3 order-1 reveal">
         <h2 class="text-2xl font-semibold text-neutral-900 mb-8 leading-tight">Additional Background</h2>
         <div class="space-y-5 text-neutral-500 leading-relaxed text-[15px]">
-          <p>Alongside graphic design, I have a background in UI/UX and frontend development, which gives me a broader perspective on how visual systems translate into digital experiences.</p>
-          <p>My experience includes user flows, wireframes, prototypes, responsive interfaces, and design systems, as well as frontend technologies such as HTML/CSS, JavaScript, React, Next.js, and Tailwind.</p>
+          <p>My experience in UI/UX and frontend development extends my understanding of how visual design translates into functional digital experiences. It allows me to consider not only how a design looks, but also how it works across interfaces, responds to different screen sizes, and translates into implementation.</p>
         </div>
       </div>
     </div>
@@ -441,8 +469,8 @@
 <!-- ===================== CTA ===================== -->
 <section class="py-24 bg-neutral-900">
   <div class="max-w-6xl mx-auto px-6 text-center reveal">
-    <h2 class="text-3xl md:text-4xl font-semibold text-white mb-4">Let's make something meaningful.</h2>
-    <p class="text-neutral-400 mb-10 text-base">Senior Graphic Designer focused on brand, marketing, and visual communication.</p>
+    <h2 class="text-3xl md:text-4xl font-semibold text-white mb-4">Let's create something that works.</h2>
+    <p class="text-neutral-400 mb-10 text-base">Senior Graphic Designer focused on building brands, developing marketing creative, <br>creating purposeful visual communication.</p>
     <div class="flex items-center justify-center gap-4 flex-wrap">
       <a href="mailto:michaelpaulybanez@gmail.com" class="inline-flex items-center gap-2 bg-primary-600 text-white text-sm font-medium px-6 py-3 rounded-lg hover:bg-primary-500 transition-colors">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>

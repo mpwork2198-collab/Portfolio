@@ -45,22 +45,27 @@
     const grid = document.querySelector('#work .grid');
     DB.caseStudies.forEach((cs, i) => {
       const card = document.createElement('div');
-      card.className = 'case-card bg-white rounded-2xl border border-neutral-200 overflow-hidden cursor-pointer reveal flex flex-col';
+      const imageOnLeft = i % 2 === 1;
+      const galleryImages = cs.galleryImages.map((image, imageIndex) => `
+        <div class="relative overflow-hidden rounded-xl bg-neutral-100 ${imageIndex === 0 ? 'col-span-2 h-[260px] md:h-[320px]' : 'h-[150px] md:h-[200px]'}">
+          <img src="${image}" alt="${cs.title} — image ${imageIndex + 1}" loading="lazy" decoding="async"
+               class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+        </div>
+      `).join('');
+      card.className = `case-card bg-white rounded-2xl border border-neutral-200 overflow-hidden cursor-pointer reveal flex flex-col lg:flex-row${imageOnLeft ? '-reverse' : ''}`;
       card.style.transitionDelay = `${i * 0.08}s`;
       card.innerHTML = `
-        <div class="relative h-48 overflow-hidden bg-neutral-100 border-b border-neutral-200">
-          <img src="${cs.image}" alt="${cs.title}" loading="lazy" decoding="async"
-               class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
-               width="800" height="400" />
-        </div>
-        <div class="p-6 flex flex-col flex-1">
-          <div class="flex flex-wrap gap-1.5 mb-4">${renderPills(cs.pills)}</div>
-          <h3 class="text-base font-semibold text-neutral-900 mb-2 leading-snug">${cs.title}</h3>
-          <p class="text-sm text-neutral-400 leading-relaxed flex-1">${cs.tagline}</p>
-          <div class="text-xs font-medium text-neutral-500 my-5">${cs.role}</div>
+        <div class="p-6 flex flex-col justify-center gap-4 lg:w-1/3 lg:flex-none">
+          <div class="flex flex-wrap gap-1.5">${renderPills(cs.pills)}</div>
+          <h3 class="text-base font-semibold text-neutral-900 leading-snug">${cs.title}</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">${cs.tagline}</p>
+          <div class="text-xs font-medium text-neutral-500">${cs.role}</div>
             <button class="card-cta text-xs font-semibold text-primary-600 border border-primary-200 px-3 py-1.5 rounded-lg transition-all duration-200 whitespace-nowrap" data-id="${cs.id}">
               View Case Study
             </button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 p-3 lg:w-2/3 lg:flex-none">
+          ${galleryImages}
         </div>
       `;
       card.addEventListener('click', () => openCaseModal(cs.id));
