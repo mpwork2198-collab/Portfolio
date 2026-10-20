@@ -8,8 +8,13 @@
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
 
+  let navbarFrame = 0;
   window.addEventListener('scroll', () => {
-    navbar.classList.toggle('navbar-scrolled', window.scrollY > 16);
+    if (navbarFrame) return;
+    navbarFrame = window.requestAnimationFrame(() => {
+      navbarFrame = 0;
+      navbar.classList.toggle('navbar-scrolled', window.scrollY > 16);
+    });
   }, { passive: true });
 
   mobileMenuBtn.addEventListener('click', () => {
@@ -18,7 +23,10 @@
   });
 
   document.querySelectorAll('.mobile-nav-link').forEach(link => {
-    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    });
   });
 
   // ——— Scroll reveal ———
@@ -40,27 +48,39 @@
     return pills.map(p => `<span class="pill bg-primary-50 text-primary-700">${p}</span>`).join('');
   }
 
+  function renderBulletList(items, bulletClass) {
+    return items.map(item => `
+      <li class="text-sm text-neutral-500 leading-relaxed flex gap-2">
+        <span class="mt-1.5 w-1.5 h-1.5 rounded-full ${bulletClass} flex-shrink-0"></span>
+        ${item}
+      </li>
+    `).join('');
+  }
+
   // ——— Case Study Cards ———
+  const caseGrid = document.querySelector('#work .grid');
+
   function renderCaseCards() {
-    const grid = document.querySelector('#work .grid');
+    const fragment = document.createDocumentFragment();
     DB.caseStudies.forEach((cs, i) => {
       const card = document.createElement('div');
       const imageOnLeft = i % 2 === 1;
-      const galleryImages = cs.galleryImages.map((image, imageIndex) => `
+      const galleryImages = cs.cardImages.map((image, imageIndex) => `
         <div class="relative overflow-hidden rounded-xl bg-neutral-100 ${imageIndex === 0 ? 'col-span-2 h-[260px] md:h-[320px]' : 'h-[150px] md:h-[200px]'}">
-          <img src="${image}" alt="${cs.title} — image ${imageIndex + 1}" loading="lazy" decoding="async"
+          <img src="${image}" alt="${cs.title} — preview ${imageIndex + 1}" loading="lazy" decoding="async"
                class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
         </div>
       `).join('');
       card.className = `case-card bg-white rounded-2xl border border-neutral-200 overflow-hidden cursor-pointer reveal flex flex-col lg:flex-row${imageOnLeft ? '-reverse' : ''}`;
       card.style.transitionDelay = `${i * 0.08}s`;
+      card.dataset.caseId = cs.id;
       card.innerHTML = `
         <div class="p-6 flex flex-col justify-center gap-4 lg:w-1/3 lg:flex-none">
           <div class="flex flex-wrap gap-1.5">${renderPills(cs.pills)}</div>
           <h3 class="text-base font-semibold text-neutral-900 leading-snug">${cs.title}</h3>
           <p class="text-sm text-neutral-400 leading-relaxed">${cs.tagline}</p>
           <div class="text-xs font-medium text-neutral-500">${cs.role}</div>
-            <button class="card-cta text-xs font-semibold text-primary-600 border border-primary-200 px-3 py-1.5 rounded-lg transition-all duration-200 whitespace-nowrap" data-id="${cs.id}">
+            <button class="card-cta text-xs font-semibold text-primary-600 border border-primary-200 px-3 py-1.5 rounded-lg transition-all duration-200 whitespace-nowrap">
               View Case Study
             </button>
         </div>
@@ -68,11 +88,15 @@
           ${galleryImages}
         </div>
       `;
-      card.addEventListener('click', () => openCaseModal(cs.id));
-      grid.appendChild(card);
+      fragment.appendChild(card);
     });
-    observeReveal();
+    caseGrid.appendChild(fragment);
   }
+
+  caseGrid.addEventListener('click', event => {
+    const card = event.target.closest('.case-card');
+    if (card) openCaseModal(card.dataset.caseId);
+  });
 
   // ——— Case Study Modal ———
   let currentModalIndex = 0;
@@ -108,25 +132,14 @@
       </div>
     `).join('');
 
-    const issuesHTML = cs.problem.issues.map(i => `
-      <li class="text-sm text-neutral-500 leading-relaxed flex gap-2">
-        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-400 flex-shrink-0"></span>
-        ${i}
-      </li>
-    `).join('');
+    const issuesHTML = renderBulletList(cs.problem.issues, 'bg-red-400');
+    const outcomeHTML = renderBulletList(cs.outcome, 'bg-green-400');
 
-    const constraintsHTML = cs.constraints.map(c => `
-      <li class="text-sm text-neutral-500 leading-relaxed flex gap-2">
-        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 flex-shrink-0"></span>
-        ${c}
-      </li>
-    `).join('');
-
-    const outcomeHTML = cs.outcome.map(o => `
-      <li class="text-sm text-neutral-500 leading-relaxed flex gap-2">
-        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span>
-        ${o}
-      </li>
+    const galleryHTML = cs.galleryImages.map(({ image, title }) => `
+      <figure class="space-y-3">
+        <figcaption class="text-sm font-medium text-neutral-600">${title}</figcaption>
+        <img src="${image}" alt="${title}" class="w-full h-auto rounded-xl bg-neutral-100 border" loading="lazy" decoding="async" />
+      </figure>
     `).join('');
 
     modalBody.innerHTML = `
@@ -143,15 +156,6 @@
         </div>
 
         <div class="space-y-7">
-          ${cs.figmaLink ? `
-          <div>
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">Figma File</h4>
-            <a href="${cs.figmaLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium text-sm transition-colors">
-              View Design on Figma
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4m-4-6l6 6m0 0l-6 6"/></svg>
-            </a>
-          </div>
-          ` : ''}
           <div>
             <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">Overview</h4>
             <p class="text-sm text-neutral-600 leading-relaxed">${cs.overview}</p>
@@ -163,11 +167,14 @@
             <ul class="space-y-2">${issuesHTML}</ul>
           </div>
 
-          
-
           <div>
             <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">The Approach</h4>
             <div class="space-y-0">${processHTML}</div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">Gallery</h4>
+            <div class="space-y-5">${galleryHTML}</div>
           </div>
 
           <div>
@@ -182,6 +189,7 @@
         </div>
       </div>
     `;
+
     modalBody.scrollTop = 0;
   }
 
@@ -206,34 +214,78 @@
     }
   });
 
-  // ——— Design Process ———
-  function renderProcess() {
-    const grid = document.querySelector('#process .grid');
-    DB.process.forEach((step, i) => {
-      const el = document.createElement('div');
-      el.className = 'reveal bg-white border border-neutral-200 rounded-2xl p-6 hover:border-primary-200 transition-colors duration-200';
-      el.style.transitionDelay = `${i * 0.07}s`;
-      el.innerHTML = `
-        <div class="text-xs font-semibold text-primary-600 mb-4 font-mono">${step.step}</div>
-        <h3 class="text-base font-semibold text-neutral-900 mb-3 leading-snug">${step.title}</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed">${step.desc}</p>
-      `;
-      grid.appendChild(el);
-    });
-    observeReveal();
-  }
-
   // ——— Visual Works Bento ———
   const bentoGrid = document.getElementById('bento-grid');
-  const loadMoreBtn = document.getElementById('load-more-btn');
-  let allLoaded = false;
+  let visualWorksInDisplayOrder = [];
+  const visualWorksByUrl = new Map(DB.visualWorks.map(item => [item.url, item]));
+  const visualElementsByUrl = new Map();
+  const visualWorkGroups = [];
+  const desktopGridMedia = window.matchMedia('(min-width: 768px)');
 
-  function renderBentoItems(items) {
+  function getTileSpan(item) {
+    const match = /^(\d+)x(\d+)$/.exec(item.span);
+    if (!match) throw new Error(`Invalid grid span "${item.span}" for ${item.url}`);
+    const columns = Number(match[1]);
+    const rows = Number(match[2]);
+    if (columns < 1 || rows < 1) throw new Error(`Invalid grid span "${item.span}" for ${item.url}`);
+    return { columns, rows };
+  }
+
+  function placeVisualWorks(container, items) {
+    const columnCount = desktopGridMedia.matches ? 12 : 6;
+    const occupiedRows = [];
+    const placements = [];
+    let lastRow = 0;
+
+    items.forEach(item => {
+      const { columns, rows } = getTileSpan(item);
+      if (columns > columnCount) {
+        throw new Error(`Grid span "${item.span}" is wider than the ${columnCount}-column layout for ${item.url}`);
+      }
+      const element = visualElementsByUrl.get(item.url);
+      if (!element) throw new Error(`Gallery tile not found for ${item.url}`);
+      let placed = false;
+
+      for (let row = 0; !placed; row++) {
+        for (let column = 0; column <= columnCount - columns; column++) {
+          const columnMask = ((1 << columns) - 1) << column;
+          let available = true;
+          for (let y = row; y < row + rows; y++) {
+            if ((occupiedRows[y] || 0) & columnMask) {
+              available = false;
+              break;
+            }
+          }
+
+          if (!available) continue;
+          for (let y = row; y < row + rows; y++) {
+            occupiedRows[y] = (occupiedRows[y] || 0) | columnMask;
+          }
+          element.style.gridColumn = `${column + 1} / span ${columns}`;
+          element.style.gridRow = `${row + 1} / span ${rows}`;
+          lastRow = Math.max(lastRow, row + rows);
+          placements.push({ item, row, column });
+          placed = true;
+          break;
+        }
+      }
+    });
+
+    container.style.gridTemplateRows = `repeat(${lastRow}, calc((100cqi - ${columnCount === 12 ? 176 : 60}px) / ${columnCount}))`;
+    placements.sort((a, b) => a.row - b.row || a.column - b.column);
+    return placements.map(({ item }) => item);
+  }
+
+  function renderBentoItems(container, items) {
+    const fragment = document.createDocumentFragment();
     items.forEach((item, i) => {
       const el = document.createElement('div');
-      el.className = `bento-item relative rounded-xl overflow-hidden bg-neutral-200 ${item.span || ''} reveal`;
+      el.className = 'bento-item relative rounded-xl overflow-hidden bg-neutral-200 reveal';
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', `View ${item.title} (${item.category})`);
       el.style.transitionDelay = `${(i % 4) * 0.06}s`;
-      el.dataset.id = item.id;
+      el.dataset.url = item.url;
       el.innerHTML = `
         <img src="${item.url}" alt="${item.title}" loading="lazy" decoding="async"
              class="w-full h-full object-cover" width="600" height="400" />
@@ -244,69 +296,86 @@
           </div>
         </div>
       `;
-      el.addEventListener('click', () => openVisualModal(item));
-      bentoGrid.appendChild(el);
-      revealObserver.observe(el);
+      visualElementsByUrl.set(item.url, el);
+      fragment.appendChild(el);
     });
-  }
-
-  function isMobileView() {
-    return window.innerWidth < 768; // md breakpoint is 768px
-  }
-
-  function getSortedItems(items) {
-    if (isMobileView()) {
-      // Sort by category on mobile for better organization
-      return [...items].sort((a, b) => a.category.localeCompare(b.category));
-    }
-    return items;
+    container.appendChild(fragment);
+    return placeVisualWorks(container, items);
   }
 
   function initBento() {
-    const visible = DB.visualWorks.filter(v => !v.hidden);
-    const sortedItems = getSortedItems(visible);
-    renderBentoItems(sortedItems);
+    const groupedItems = new Map();
+    DB.visualWorks.forEach(item => {
+      if (!groupedItems.has(item.category)) groupedItems.set(item.category, []);
+      groupedItems.get(item.category).push(item);
+    });
 
-    const hasMore = DB.visualWorks.some(v => v.hidden);
-    if (!hasMore) loadMoreBtn.style.display = 'none';
+    const fragment = document.createDocumentFragment();
+    visualWorksInDisplayOrder = [];
+
+    groupedItems.forEach((items, category) => {
+      const section = document.createElement('section');
+      section.className = 'reveal';
+      section.innerHTML = `
+        <h3 class="text-xl font-semibold text-neutral-900 mb-5">${category}</h3>
+        <div class="visual-works-grid"></div>
+      `;
+      const grid = section.querySelector('.visual-works-grid');
+      visualWorksInDisplayOrder.push(...renderBentoItems(grid, items));
+      visualWorkGroups.push({ grid, items });
+      fragment.appendChild(section);
+    });
+    bentoGrid.appendChild(fragment);
   }
 
-  loadMoreBtn.addEventListener('click', () => {
-    if (allLoaded) return;
-    const hidden = DB.visualWorks.filter(v => v.hidden);
-    const sortedHidden = getSortedItems(hidden);
-    renderBentoItems(sortedHidden);
-    allLoaded = true;
-    // Mark all hidden items as loaded in the data
-    hidden.forEach(item => { item.hidden = false; });
-    // Permanently hide and disable the button
-    loadMoreBtn.style.display = 'none';
-    loadMoreBtn.disabled = true;
-    loadMoreBtn.removeEventListener('click', arguments.callee);
+  desktopGridMedia.addEventListener('change', () => {
+    visualWorksInDisplayOrder = [];
+    visualWorkGroups.forEach(({ grid, items }) => {
+      visualWorksInDisplayOrder.push(...placeVisualWorks(grid, items));
+    });
+  });
+
+  bentoGrid.addEventListener('click', event => {
+    const tile = event.target.closest('.bento-item');
+    if (!tile) return;
+    const item = visualWorksByUrl.get(tile.dataset.url);
+    if (item) openVisualModal(item);
+  });
+
+  bentoGrid.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const tile = event.target.closest('.bento-item');
+    if (!tile) return;
+    event.preventDefault();
+    const item = visualWorksByUrl.get(tile.dataset.url);
+    if (item) openVisualModal(item);
   });
 
   // ——— Visual Works Modal ———
   const visualModal = document.getElementById('visual-modal');
   const visualModalImg = document.getElementById('visual-modal-img');
   const visualModalTitle = document.getElementById('visual-modal-title');
+  const visualModalCategory = document.getElementById('visual-modal-category');
   const visualModalClose = document.getElementById('visual-modal-close');
   const visualModalPrev = document.getElementById('visual-modal-prev');
   const visualModalNext = document.getElementById('visual-modal-next');
   let currentVisualIndex = 0;
 
   function updateVisualModal() {
-    const currentItem = DB.visualWorks[currentVisualIndex];
+    const currentItem = visualWorksInDisplayOrder[currentVisualIndex];
+    if (!currentItem) return;
     visualModalImg.src = currentItem.url;
     visualModalImg.alt = currentItem.title;
     visualModalTitle.textContent = currentItem.title;
+    visualModalCategory.textContent = currentItem.category;
     
     // Update button states
     visualModalPrev.disabled = currentVisualIndex === 0;
-    visualModalNext.disabled = currentVisualIndex === DB.visualWorks.length - 1;
+    visualModalNext.disabled = currentVisualIndex === visualWorksInDisplayOrder.length - 1;
   }
 
   function openVisualModal(item) {
-    const itemIndex = DB.visualWorks.findIndex(v => v.id === item.id && v.url === item.url);
+    const itemIndex = visualWorksInDisplayOrder.indexOf(item);
     if (itemIndex === -1) return;
     currentVisualIndex = itemIndex;
     updateVisualModal();
@@ -332,7 +401,7 @@
   });
   
   visualModalNext.addEventListener('click', () => {
-    if (currentVisualIndex < DB.visualWorks.length - 1) {
+    if (currentVisualIndex < visualWorksInDisplayOrder.length - 1) {
       currentVisualIndex++;
       updateVisualModal();
     }
@@ -340,7 +409,6 @@
 
   // ——— Init ———
   renderCaseCards();
-  renderProcess();
   initBento();
   observeReveal();
 
