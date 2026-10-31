@@ -4,6 +4,7 @@
 const DB = {
 
   caseStudies: [
+    /*
     {
       id: 'littleGrove',
       title: 'Little Grove — Building a Brand and Marketing System for Modern Early Learning',
@@ -44,47 +45,7 @@ const DB = {
       ],
       reflection: "This project reinforced the importance of designing brand systems around real communication needs. For service businesses like childcare providers, a strong identity needs to do more than look distinctive—it needs to build trust, communicate value, and provide a flexible foundation for ongoing marketing."
     },
-    {
-      id: 'FOLLICA',
-      title: 'FOLLICA — Designing a Performance Creative System for Paid Social',
-      tagline: 'A campaign system turning an enrollment message into engaging, consistent creative.',
-      pills: ['Performance Marketing', 'Art Direction', 'Meta Ads'],
-      role: 'Senior Graphic Designer',
-      industry: 'Beauty & Personal Care',
-      image: './images/follica.webp',
-      cardImages: ['./images/follica.webp', './images/cs-2-2.png', './images/cs-2-3.png'],
-      galleryImages: [
-        { image: './images/cs-f-1.png', title: 'Benefit Focused' },
-        { image: './images/cs-f-2.png', title: 'Problem-Solution' },
-        { image: './images/cs-f-3.png', title: 'Product Demonstration' },
-      ],
-      // figmaLink: 'https://www.figma.com/design/3jt8lsuLeY7WoBKTMchNKs/Untitled?node-id=2-2&t=NHMWkpfvG82esHVc-1',
-      overview: 'FOLLICA is a performance marketing project for a hair-care product designed for paid social. The project explored how different creative angles could communicate the same product benefit while maintaining strong brand consistency, product clarity, and conversion-focused visual hierarchy.',
-      problem: {
-        intro: 'Paid social creatives have only seconds to earn attention. The challenge was to develop advertising concepts that could quickly communicate what the product does while testing different motivations, from transformation and product benefits to problem-solving and direct-response messaging.',
-        issues: [
-          'Stop the scroll quickly',
-          'Communicate the product clearly',
-          'Create multiple messaging angles',
-          'Maintain consistent brand recognition',
-          'Design for fast consumption',
-          'Build clear CTA hierarchy',
-        ]
-      },
-      process: [
-        { step: '01', label: 'Define the Creative Territory', desc: 'Established a bold visual direction designed for fast-moving social feeds, combining premium beauty imagery with direct-response advertising principles.' },
-        { step: '02', label: ' Build Multiple Creative Angles', desc: 'Developed distinct messaging concepts around - Outcome, Problem, Product Demonstration, Benefits, Routine, and Direct Response' },
-        { step: '03', label: 'Create a Flexible System', desc: 'Designed a repeatable visual system that could support multiple ad variations without losing brand recognition.' },
-      ],
-      outcome: [
-        'Built a performance-focused creative system for paid social.',
-        'Developed multiple messaging angles around a single product.',
-        'Created flexible ad variations for ongoing creative testing.',
-        'Balanced brand consistency with performance-driven experimentation.',
-        'Established a scalable foundation for iteration and optimization.',
-      ],
-      reflection: "This project reinforced the importance of treating paid advertising creative as a system rather than a single finished asset. Strong performance design requires a balance between brand consistency and experimentation—giving different messages and creative ideas room to compete while maintaining a recognizable visual identity."
-    },
+    */
     {
       id: 'FROM BRIEF TO DELIVERY',
       title: 'Turning a Marketing Brief Into a Complete Creative Campaign',
@@ -166,6 +127,47 @@ const DB = {
         'Built a practical foundation for ongoing brand communication.',
       ],
       reflection: 'A useful brand guide connects the identity to the places customers encounter it. Extending the logo into practical marketing materials helps create consistency beyond the initial mark.'
+    },
+    {
+      id: 'FOLLICA',
+      title: 'FOLLICA — Designing a Performance Creative System for Paid Social',
+      tagline: 'A campaign system turning an enrollment message into engaging, consistent creative.',
+      pills: ['Performance Marketing', 'Art Direction', 'Meta Ads'],
+      role: 'Senior Graphic Designer',
+      industry: 'Beauty & Personal Care',
+      image: './images/follica.webp',
+      cardImages: ['./images/follica.webp', './images/cs-2-2.png', './images/cs-2-3.png'],
+      galleryImages: [
+        { image: './images/cs-f-1.png', title: 'Benefit Focused' },
+        { image: './images/cs-f-2.png', title: 'Problem-Solution' },
+        { image: './images/cs-f-3.png', title: 'Product Demonstration' },
+      ],
+      // figmaLink: 'https://www.figma.com/design/3jt8lsuLeY7WoBKTMchNKs/Untitled?node-id=2-2&t=NHMWkpfvG82esHVc-1',
+      overview: 'FOLLICA is a performance marketing project for a hair-care product designed for paid social. The project explored how different creative angles could communicate the same product benefit while maintaining strong brand consistency, product clarity, and conversion-focused visual hierarchy.',
+      problem: {
+        intro: 'Paid social creatives have only seconds to earn attention. The challenge was to develop advertising concepts that could quickly communicate what the product does while testing different motivations, from transformation and product benefits to problem-solving and direct-response messaging.',
+        issues: [
+          'Stop the scroll quickly',
+          'Communicate the product clearly',
+          'Create multiple messaging angles',
+          'Maintain consistent brand recognition',
+          'Design for fast consumption',
+          'Build clear CTA hierarchy',
+        ]
+      },
+      process: [
+        { step: '01', label: 'Define the Creative Territory', desc: 'Established a bold visual direction designed for fast-moving social feeds, combining premium beauty imagery with direct-response advertising principles.' },
+        { step: '02', label: ' Build Multiple Creative Angles', desc: 'Developed distinct messaging concepts around - Outcome, Problem, Product Demonstration, Benefits, Routine, and Direct Response' },
+        { step: '03', label: 'Create a Flexible System', desc: 'Designed a repeatable visual system that could support multiple ad variations without losing brand recognition.' },
+      ],
+      outcome: [
+        'Built a performance-focused creative system for paid social.',
+        'Developed multiple messaging angles around a single product.',
+        'Created flexible ad variations for ongoing creative testing.',
+        'Balanced brand consistency with performance-driven experimentation.',
+        'Established a scalable foundation for iteration and optimization.',
+      ],
+      reflection: "This project reinforced the importance of treating paid advertising creative as a system rather than a single finished asset. Strong performance design requires a balance between brand consistency and experimentation—giving different messages and creative ideas room to compete while maintaining a recognizable visual identity."
     },
     {
       id: 'STRANGE WATER',
